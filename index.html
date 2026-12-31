@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CloudPulse - AWS S3 Static Hosting Demonstration</title>
+  <meta name="description" content="A high-performance modern web application built for testing and demonstrating AWS S3 Static Website Hosting capabilities.">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <header>
+    <nav class="navbar" id="main-navbar">
+      <div class="container nav-container">
+        <a href="index.html" class="logo" id="brand-logo">
+          <img src="assets/favicon.svg" alt="CloudPulse Logo" class="logo-img">
+          <span>Cloud<span class="gradient-text">Pulse</span></span>
+        </a>
+
+        <ul class="nav-links" id="nav-menu">
+          <li><a href="#features">Features</a></li>
+          <li><a href="#calculator">S3 Cost Calc</a></li>
+          <li><a href="#deploy-demo">Live Deployment</a></li>
+          <li><a href="error.html" style="color:#ef4444;" title="Test S3 Error Document Configuration">Test 404 Page</a></li>
+        </ul>
+
+        <div class="nav-actions">
+          <span class="badge-s3" id="s3-status-badge">AWS S3 Hosted</span>
+          <a href="#deploy-demo" class="btn btn-primary" id="btn-header-cta">Deploy Demo</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero" id="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="badge-s3" style="margin-bottom: 1.25rem;">
+            <span>⚡ Next-Gen Static Web Hosting</span>
+          </div>
+          <h1>
+            Lightning Fast Web Apps on <span class="gradient-text">AWS S3</span>
+          </h1>
+          <p class="hero-subtitle">
+            Demonstrating zero-server maintenance, infinite scalability, custom domain configuration, and ultra-low cost static website hosting on Amazon Web Services S3.
+          </p>
+          <div class="hero-cta">
+            <a href="#calculator" class="btn btn-primary" id="btn-hero-calc">
+              <span>Calculate S3 Cost</span>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+            <button onclick="triggerDeployToast()" class="btn btn-secondary" id="btn-hero-toast">
+              <span>Test Interactivity</span>
+            </button>
+          </div>
+          <div class="hero-stats">
+            <div>
+              <div class="stat-number">99.99%</div>
+              <div class="stat-label">S3 Uptime SLA</div>
+            </div>
+            <div>
+              <div class="stat-number">&lt; 20ms</div>
+              <div class="stat-label">Global Latency</div>
+            </div>
+            <div>
+              <div class="stat-number">$0.023</div>
+              <div class="stat-label">Per GB / Month</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="visual-card">
+            <img src="assets/hero.png" alt="Cloud Infrastructure Graphic">
+            <div class="floating-badge">
+              <div>
+                <strong style="color:#fff; display:block;">Bucket Policy: Public Read</strong>
+                <span style="color:var(--text-muted); font-size:0.85rem;">s3:GetObject enabled</span>
+              </div>
+              <span style="color:#22c55e; font-weight:700;">Active</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Key Features Section -->
+    <section class="features" id="features">
+      <div class="container">
+        <div class="section-header">
+          <span class="gradient-text" style="font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.85rem;">Architecture Highlights</span>
+          <h2>Why Host Static Websites on AWS S3?</h2>
+          <p style="color: var(--text-muted);">Amazon S3 is purpose-built for hosting static assets, HTML, CSS, JavaScript, and SPA client application bundles with minimal overhead.</p>
+        </div>
+
+        <div class="features-grid">
+          <!-- Feature 1 -->
+          <div class="feature-card" id="card-feature-1">
+            <div class="feature-icon">🚀</div>
+            <h3>Infinite Scalability</h3>
+            <p>Handles traffic spikes effortlessly without needing auto-scaling groups, server provisioning, or load balancer configurations.</p>
+          </div>
+
+          <!-- Feature 2 -->
+          <div class="feature-card" id="card-feature-2">
+            <div class="feature-icon">💰</div>
+            <h3>Unbeatable Cost</h3>
+            <p>Pay only for the storage you consume and data transferred out. Free tier covers 5 GB storage and 15 GB data transfer per month for 12 months.</p>
+          </div>
+
+          <!-- Feature 3 -->
+          <div class="feature-card" id="card-feature-3">
+            <div class="feature-icon">🛡️</div>
+            <h3>CloudFront & SSL Integration</h3>
+            <p>Pair S3 with Amazon CloudFront CDN for global edge caching, HTTPS SSL security, and custom domain names via AWS Route 53.</p>
+          </div>
+
+          <!-- Feature 4 -->
+          <div class="feature-card" id="card-feature-4">
+            <div class="feature-icon">📁</div>
+            <h3>Custom Error Handling</h3>
+            <p>Configure dedicated Error Documents (like <code>error.html</code>) to gracefully capture 404 errors or handle client-side Single Page App routing.</p>
+          </div>
+
+          <!-- Feature 5 -->
+          <div class="feature-card" id="card-feature-5">
+            <div class="feature-icon">⚡</div>
+            <h3>CI/CD Automation</h3>
+            <p>Deploy automatically from GitHub Actions or AWS CodePipeline using <code>aws s3 sync</code> command directly on git push.</p>
+          </div>
+
+          <!-- Feature 6 -->
+          <div class="feature-card" id="card-feature-6">
+            <div class="feature-icon">🔒</div>
+            <h3>Granular Bucket Policies</h3>
+            <p>Easily manage public access permissions via bucket policy JSON or Block Public Access settings.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive S3 Cost Calculator -->
+    <section class="calculator-section" id="calculator">
+      <div class="container">
+        <div class="calc-box">
+          <div class="calc-inputs">
+            <div>
+              <span class="gradient-text" style="font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.85rem;">Interactive Tool</span>
+              <h2 style="font-size: 2rem; margin-top: 0.5rem; margin-bottom: 0.75rem;">S3 Monthly Cost Calculator</h2>
+              <p style="color: var(--text-muted); font-size: 0.95rem;">Drag sliders to estimate your monthly AWS S3 static web hosting bill.</p>
+            </div>
+
+            <div class="input-group">
+              <label for="calc-storage">
+                <span>Storage Size (GB)</span>
+                <span id="val-storage" class="gradient-text">25 GB</span>
+              </label>
+              <input type="range" id="calc-storage" class="range-slider" min="1" max="500" value="25">
+            </div>
+
+            <div class="input-group">
+              <label for="calc-transfer">
+                <span>Data Transfer Out / Month (GB)</span>
+                <span id="val-transfer" class="gradient-text">150 GB</span>
+              </label>
+              <input type="range" id="calc-transfer" class="range-slider" min="1" max="2000" value="150">
+            </div>
+          </div>
+
+          <div class="calc-output">
+            <span style="color: var(--text-muted); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.05em;">Estimated Monthly Bill</span>
+            <div class="price-tag" id="total-price">$5.08</div>
+            <span class="price-period">Standard S3 Storage Tier</span>
+            <p style="color: var(--text-dim); font-size: 0.8rem; margin-top: 1rem;">*First 100GB Data Transfer Out per month is free under AWS Global Free Tier.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live CLI Sync Terminal Simulation -->
+    <section class="live-demo-section" id="deploy-demo">
+      <div class="container">
+        <div class="section-header">
+          <h2>Deployment Console Simulation</h2>
+          <p style="color: var(--text-muted);">How your static files are uploaded to an S3 bucket via AWS CLI</p>
+        </div>
+
+        <div class="demo-console">
+          <div class="console-header">
+            <span class="dot dot-red"></span>
+            <span class="dot dot-yellow"></span>
+            <span class="dot dot-green"></span>
+            <span style="color: var(--text-muted); font-size: 0.8rem; margin-left: 0.5rem;">bash — aws s3 sync</span>
+          </div>
+          <div class="console-body" id="console-output">
+            <!-- Simulated via JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-content">
+      <div class="logo">
+        <img src="assets/favicon.svg" alt="CloudPulse" class="logo-img">
+        <span>Cloud<span class="gradient-text">Pulse</span></span>
+      </div>
+      <div class="footer-text">
+        Demonstration Project for <strong>AWS S3 Static Web Hosting Tutorial</strong>
+      </div>
+      <div>
+        <a href="error.html" class="btn btn-secondary" style="font-size: 0.85rem; padding: 0.5rem 1rem;">View Error Document (404.html)</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
